@@ -4,6 +4,8 @@
 
 Локальный монитор производительности игр. Pulse получает кадры из PresentMon, рисует отдельное окно поверх игры и сохраняет итоги сессий на компьютере. Установка не нужна.
 
+[Скачать Pulse.exe](https://github.com/kirillkatm/Pulse/releases/latest/download/Pulse.exe) · [Все версии](https://github.com/kirillkatm/Pulse/releases)
+
 ![Настройки Pulse на тестовом процессе PulseBench](preview.png)
 
 ## Начало работы

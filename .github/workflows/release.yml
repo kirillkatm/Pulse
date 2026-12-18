@@ -1,0 +1,24 @@
+name: Publish Windows release
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cargo build --release --locked
+      - name: Publish executable and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          Copy-Item target/release/pulse.exe Pulse.exe
+          $hash = (Get-FileHash Pulse.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  Pulse.exe" | Set-Content SHA256SUMS.txt -Encoding ascii
+          gh release create "$env:GITHUB_REF_NAME" Pulse.exe SHA256SUMS.txt --verify-tag --title "Pulse $env:GITHUB_REF_NAME для Windows x64" --notes-file RELEASE.md
